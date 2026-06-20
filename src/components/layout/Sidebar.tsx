@@ -31,27 +31,27 @@ export function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-slate-900 text-slate-100 dark:bg-slate-950">
+    <div className="flex flex-col h-full bg-white text-slate-800 border-r border-slate-100 dark:bg-slate-950 dark:text-slate-100 dark:border-slate-900">
       {/* Header / Brand Logo */}
-      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-800 h-16 shrink-0">
+      <div className="flex items-center justify-between px-6 py-5 border-b border-slate-100 dark:border-slate-900 h-16 shrink-0">
         <Link 
           to="/" 
           onClick={() => setIsMobileOpen(false)}
           className="flex items-center space-x-2.5 font-bold tracking-tight hover:opacity-90 transition-opacity"
         >
-          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500 shadow-md shadow-indigo-500/20 text-white shrink-0">
+          <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-650 shadow-md shadow-indigo-650/20 text-white shrink-0">
             <span className="text-base font-extrabold">L</span>
           </div>
           {(!isCollapsed || isMobileOpen) && (
-            <span className="text-lg font-bold text-white leading-none">
-              LOCK-IN<span className="text-indigo-400"> HRIS</span>
+            <span className="text-lg font-bold text-slate-900 dark:text-white leading-none">
+              LOCK-IN<span className="text-indigo-650 dark:text-indigo-400"> HRIS</span>
             </span>
           )}
         </Link>
         {isMobileOpen && (
           <button 
             onClick={() => setIsMobileOpen(false)}
-            className="p-1 rounded-lg text-slate-400 hover:bg-slate-800 transition-colors"
+            className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
           >
             <X size={18} />
           </button>
@@ -74,7 +74,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
               className={`flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
                 isActive
                   ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/10'
-                  : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-100'
+                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <Icon size={18} className="shrink-0" />
@@ -88,10 +88,10 @@ export function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
 
       {/* Footer / Collapse Button for Desktop */}
       {!isMobileOpen && (
-        <div className="p-3 border-t border-slate-800 hidden md:block shrink-0">
+        <div className="p-3 border-t border-slate-100 dark:border-slate-900 hidden md:block shrink-0">
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="flex items-center justify-center w-full py-2.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800/60 rounded-lg transition-colors"
+            className="flex items-center justify-center w-full py-2.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-900"
           >
             {isCollapsed ? <ChevronRight size={18} /> : (
               <div className="flex items-center space-x-2">
@@ -109,7 +109,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
     <>
       {/* Desktop Sidebar Layout */}
       <aside 
-        className={`hidden md:block fixed inset-y-0 left-0 z-20 h-full border-r border-slate-800/50 bg-slate-900 transition-all duration-300 ${
+        className={`hidden md:block fixed inset-y-0 left-0 z-20 h-full border-r border-slate-200/80 bg-white dark:border-slate-900/50 dark:bg-slate-950 transition-all duration-300 ${
           isCollapsed ? 'w-16' : 'w-64'
         }`}
       >
@@ -130,7 +130,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed, isMobileOpen, setIsMobile
         
         {/* Mobile Sidebar Content Drawer */}
         <aside 
-          className={`absolute inset-y-0 left-0 w-64 bg-slate-900 shadow-2xl transition-transform duration-300 ease-out transform ${
+          className={`absolute inset-y-0 left-0 w-64 bg-white dark:bg-slate-950 shadow-2xl transition-transform duration-300 ease-out transform ${
             isMobileOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
