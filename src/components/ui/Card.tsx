@@ -47,19 +47,31 @@ export const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTML
 CardDescription.displayName = 'CardDescription';
 
 export const CardContent = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className = '', ...props }, ref) => (
-    <div ref={ref} className={`p-6 pt-0 ${className}`} {...props} />
-  )
+  ({ className = '', ...props }, ref) => {
+    const hasPadding = /\bp[xytrbl]?-/.test(className);
+    const paddingClassName = hasPadding ? '' : 'p-6 pt-0';
+    return (
+      <div
+        ref={ref}
+        className={`${paddingClassName} ${className}`}
+        {...props}
+      />
+    );
+  }
 );
 CardContent.displayName = 'CardContent';
 
 export const CardFooter = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className = '', ...props }, ref) => (
-    <div
-      ref={ref}
-      className={`flex items-center p-6 pt-0 ${className}`}
-      {...props}
-    />
-  )
+  ({ className = '', ...props }, ref) => {
+    const hasPadding = /\bp[xytrbl]?-/.test(className);
+    const paddingClassName = hasPadding ? '' : 'p-6 pt-0';
+    return (
+      <div
+        ref={ref}
+        className={`flex items-center ${paddingClassName} ${className}`}
+        {...props}
+      />
+    );
+  }
 );
 CardFooter.displayName = 'CardFooter';
